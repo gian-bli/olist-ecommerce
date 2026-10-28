@@ -1,0 +1,24 @@
+# Bases locales y transformaciones pesadas
+data/processed/*.csv
+data/exports/*.csv
+data/*.sqlite
+data/*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Power BI y archivos temporales
+*.pbit
+~$*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Credenciales y configuraciones locales
+.env
+*.credentials

@@ -1,0 +1,72 @@
+erDiagram
+    ORDERS {
+        CHAR32 order_id PK
+        CHAR32 customer_id FK
+        VARCHAR order_status
+        DATETIME order_purchase_timestamp
+        DATETIME order_delivered_customer_date
+        DATETIME order_estimated_delivery_date
+    }
+    CUSTOMERS {
+        CHAR32 customer_id PK
+        CHAR32 customer_unique_id
+        CHAR5 customer_zip_code_prefix
+        VARCHAR customer_city
+        CHAR2 customer_state
+    }
+    ORDER_ITEMS {
+        CHAR32 order_id PK
+        INT order_item_id PK
+        CHAR32 product_id FK
+        CHAR32 seller_id FK
+        DECIMAL price
+        DECIMAL freight_value
+    }
+    PRODUCTS {
+        CHAR32 product_id PK
+        VARCHAR product_category_name FK
+        INT product_weight_g
+        INT product_length_cm
+        INT product_height_cm
+        INT product_width_cm
+    }
+    SELLERS {
+        CHAR32 seller_id PK
+        CHAR5 seller_zip_code_prefix
+        VARCHAR seller_city
+        CHAR2 seller_state
+    }
+    PAYMENTS {
+        CHAR32 order_id PK
+        INT payment_sequential PK
+        VARCHAR payment_type
+        INT payment_installments
+        DECIMAL payment_value
+    }
+    REVIEWS {
+        CHAR32 review_id
+        CHAR32 order_id FK
+        TINYINT review_score
+        TEXT review_comment_message
+    }
+    CATEGORY_TRANSLATION {
+        VARCHAR product_category_name PK
+        VARCHAR product_category_name_english
+    }
+    GEOLOCATION {
+        CHAR5 geolocation_zip_code_prefix
+        DECIMAL geolocation_lat
+        DECIMAL geolocation_lng
+        VARCHAR geolocation_city
+        CHAR2 geolocation_state
+    }
+
+    CUSTOMERS ||--o{ ORDERS : places
+    ORDERS ||--o{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : appears_in
+    SELLERS ||--o{ ORDER_ITEMS : fulfills
+    ORDERS ||--o{ PAYMENTS : has
+    ORDERS ||--o{ REVIEWS : receives
+    CATEGORY_TRANSLATION ||--o{ PRODUCTS : translates
+    GEOLOCATION }o..o{ CUSTOMERS : matches_by_zip_prefix
+    GEOLOCATION }o..o{ SELLERS : matches_by_zip_prefix
