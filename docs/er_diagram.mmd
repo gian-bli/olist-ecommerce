@@ -44,6 +44,7 @@ erDiagram
         DECIMAL payment_value
     }
     REVIEWS {
+        INT review_row_id PK
         CHAR32 review_id
         CHAR32 order_id FK
         TINYINT review_score

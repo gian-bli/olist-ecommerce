@@ -81,8 +81,6 @@ El modelo entidad-relación fue creado directamente en **MySQL Workbench** a par
 
 ![Modelo EER generado en MySQL Workbench](docs/diagrams/er_diagram_mysql.png)
 
-> **Pendiente:** colocar el PNG exportado desde MySQL Workbench en `docs/diagrams/er_diagram_mysql.png`.
-
 El modelo físico contiene estas seis relaciones mediante `FOREIGN KEY`:
 
 - `customers` → `orders`
@@ -243,6 +241,6 @@ El conjunto es histórico, público y anonimizado. No contiene costos completos,
 - Seis relaciones físicas mediante `FOREIGN KEY`: completado.
 - Validación de datos y análisis SQL: completado.
 - Documentación ETL, arquitectura y estructura: completado.
-- Análisis exploratorio en Python: siguiente fase.
-- Dashboards de Power BI: siguiente fase.
-- PNG del modelo EER de MySQL Workbench: pendiente de agregar en `docs/diagrams/`.
+- Análisis exploratorio en Python: pendiente (`python/` vacía en esta copia local).
+- Dashboards de Power BI: pendiente (`powerbi/` vacía en esta copia local).
+- Modelo EER de MySQL Workbench (`.mwb` y `.png`): completado en `docs/diagrams/`.

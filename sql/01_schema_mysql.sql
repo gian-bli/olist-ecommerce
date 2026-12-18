@@ -87,6 +87,7 @@ CREATE TABLE olist_order_payments_dataset (
 ) ENGINE=InnoDB;
 
 CREATE TABLE olist_order_reviews_dataset (
+    review_row_id INT NOT NULL AUTO_INCREMENT,
     review_id CHAR(32) NOT NULL,
     order_id CHAR(32) NOT NULL,
     review_score TINYINT NOT NULL,
@@ -94,7 +95,8 @@ CREATE TABLE olist_order_reviews_dataset (
     review_comment_message TEXT NULL,
     review_creation_date DATETIME NOT NULL,
     review_answer_timestamp DATETIME NOT NULL,
-    PRIMARY KEY (review_id),
+    PRIMARY KEY (review_row_id),
+    INDEX idx_reviews_id (review_id),
     INDEX idx_reviews_order (order_id),
     INDEX idx_reviews_score (review_score)
 ) ENGINE=InnoDB;

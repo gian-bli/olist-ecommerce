@@ -2,9 +2,9 @@
 
 ## Resultado
 
-La consulta muestra los 20 vendedores con mayor valor de productos vendido. El vendedor `4869f7a5dfa277a7dca6462dcf3b52b2`, ubicado en SP, lidera con 229.472,63 en ventas de productos y 1.132 pedidos. El segundo vendedor registra 222.776,05 con solo 358 pedidos, por lo que su valor promedio por pedido es mucho mayor: 622,28.
+La consulta muestra los 20 vendedores con mayor valor de productos vendido. El vendedor `4869f7a5dfa277a7dca6462dcf3b52b2`, ubicado en SP, lidera con 229.472,63 en ventas de productos y 1.132 pedidos. El segundo vendedor (`53243585a1d6dc2643021fd1853d8905`, ubicado en BA) registra 222.776,05 con solo 358 pedidos, por lo que su valor promedio por pedido es mucho mayor: 622,28.
 
-Entre los 20 vendedores principales, 16 pertenecen al estado de São Paulo, 3 a Río de Janeiro y 1 a Minas Gerais. Esto sugiere concentración geográfica entre los vendedores de mayor volumen, aunque no representa a todos los vendedores de la plataforma.
+Entre los 20 vendedores principales, 15 pertenecen al estado de São Paulo, 3 a Río de Janeiro, 1 a Bahía y 1 a Minas Gerais. Esto sugiere concentración geográfica entre los vendedores de mayor volumen, aunque no representa a todos los vendedores de la plataforma.
 
 ## Interpretación
 

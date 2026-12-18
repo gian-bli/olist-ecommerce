@@ -1,4 +1,17 @@
+# Hallazgo 2: ventas y volumen por categoría
 
+## Ranking principal por valor de artículos
+
+| Categoría | Pedidos | Líneas de producto | Ventas de productos | Flete | Ticket promedio por pedido | % flete / ventas |
+|---|---:|---:|---:|---:|---:|---:|
+| `beleza_saude` | 8.836 | 9.670 | 1.258.681,34 | 182.566,73 | 142,45 | 14,50% |
+| `relogios_presentes` | 5.624 | 5.991 | 1.205.005,68 | 100.535,93 | 214,26 | 8,34% |
+| `cama_mesa_banho` | 9.417 | 11.115 | 1.036.988,68 | 204.693,04 | 110,12 | 19,74% |
+| `esporte_lazer` | 7.720 | 8.641 | 988.048,97 | 168.607,51 | 127,99 | 17,06% |
+| `informatica_acessorios` | 6.689 | 7.827 | 911.954,32 | 147.318,08 | 136,34 | 16,15% |
+
+- `beleza_saude` lidera en valor de artículos vendidos (1.258.681,34), seguida muy de cerca por `relogios_presentes` (1.205.005,68).
+- `cama_mesa_banho` lidera en cantidad de pedidos únicos (9.417) y líneas de producto (11.115), aunque ocupa el tercer lugar en valor vendido.
 
 ## Hallazgo adicional: ticket y flete por categoría
 
