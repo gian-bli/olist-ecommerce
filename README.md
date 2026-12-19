@@ -104,11 +104,12 @@ Las consultas SQL se encuentran en [sql/](sql/). El orden de ejecución y las pr
 
 ## Análisis con Python
 
-La carpeta [python/](python/) contiene los scripts reutilizables:
+La carpeta [python/](python/) contiene los scripts reutilizables y el notebook principal:
 
-- `profile_data.py`: perfilado inicial de los CSV.
-- `build_database.py`: construcción y auditoría de una base SQLite auxiliar.
-- [`python/notebooks/01_exploratory_analysis.ipynb`](python/notebooks/01_exploratory_analysis.ipynb): notebook principal para carga, perfilado, preparación de fechas y primeras visualizaciones.
+- `build_consolidated_dataset.py`: genera y valida `data/exports/olist_orders_consolidated.csv` replicando la lógica de `sql/05_consolidated_order_dataset.sql`.
+- `profile_data.py`: perfilado inicial reproducible de los nueve CSV en `data/raw/`.
+- `requirements.txt`: dependencias de Python para reproducir scripts y notebook.
+- [`python/notebooks/01_exploratory_analysis.ipynb`](python/notebooks/01_exploratory_analysis.ipynb): notebook ejecutado con auditoría de calidad, validación contra SQL, análisis exploratorio, pruebas estadísticas y siete gráficos guardados en `reports/figures/`.
 
 El notebook utiliza los nueve archivos de `data/raw/` y servirá como puente entre la validación SQL y los dashboards. El trabajo principal de calidad y modelado se realizó en MySQL. Python se utilizará para explorar el dataset consolidado, validar métricas y crear visualizaciones complementarias.
 
@@ -241,6 +242,7 @@ El conjunto es histórico, público y anonimizado. No contiene costos completos,
 - Seis relaciones físicas mediante `FOREIGN KEY`: completado.
 - Validación de datos y análisis SQL: completado.
 - Documentación ETL, arquitectura y estructura: completado.
-- Análisis exploratorio en Python: pendiente (`python/` vacía en esta copia local).
-- Dashboards de Power BI: pendiente (`powerbi/` vacía en esta copia local).
+- Análisis exploratorio en Python: completado (`python/build_consolidated_dataset.py`, `python/profile_data.py`, `python/notebooks/01_exploratory_analysis.ipynb` ejecutado y gráficos en `reports/figures/`).
+- Dashboards de Power BI: especificación, modelo y medidas DAX listos en `powerbi/README.md`; archivos `.pbix` y capturas pendientes.
+- Documentación final (`docs/data_dictionary.md`, `reports/final_report.md` y ZIP): pendiente.
 - Modelo EER de MySQL Workbench (`.mwb` y `.png`): completado en `docs/diagrams/`.
