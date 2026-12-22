@@ -1,0 +1,29 @@
+relationship a6fee348-9f29-481a-9225-b5cf5fada4d2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_purchase_timestamp
+	toColumn: LocalDateTable_f027260f-c739-4f84-90f8-f2167c35323f.Date
+
+relationship 3b6deec1-32b9-462a-9a60-56e0ea433aa7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_approved_at
+	toColumn: LocalDateTable_1df90b9b-b633-4166-8a91-c192db6296ac.Date
+
+relationship 590b3b3a-7038-480d-b198-6abe1aaa3509
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_delivered_carrier_date
+	toColumn: LocalDateTable_b1a3298a-dec1-4879-a323-61156e908332.Date
+
+relationship 7f46c1c1-0d21-47c7-818e-8978d83b8f66
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_delivered_customer_date
+	toColumn: LocalDateTable_e95b8656-1f43-4f64-a9f8-792af43ddd4f.Date
+
+relationship 5e295a53-02e9-4504-b9fa-aafe6ecf55da
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_estimated_delivery_date
+	toColumn: LocalDateTable_07a1712b-5452-4dbc-b411-7e02b4685ff2.Date
+
+relationship 9c4d1e2a-6b38-4f5a-8e12-1a2b3c4d5e6f
+	fromColumn: Orders.FechaCompra
+	toColumn: DimFecha.Date
+

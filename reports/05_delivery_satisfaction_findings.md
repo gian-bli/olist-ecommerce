@@ -18,6 +18,6 @@ Este resultado no demuestra por sí solo que el retraso cause la mala calificaci
 
 La comparación incluye solo pedidos con reseña. Los clientes que no dejaron una reseña no aparecen en este resultado. También se calculó primero una calificación promedio por pedido para evitar que un pedido con varias reseñas tenga un peso excesivo.
 
-## Conclusión para el portafolio
+## Conclusión
 
 > Los pedidos entregados a tiempo o anticipadamente obtuvieron una calificación promedio de 4,29, mientras que los pedidos tardíos obtuvieron 2,57. Además, el 53,99% de los pedidos tardíos tuvo una calificación baja frente al 9,19% de los pedidos no tardíos. El resultado sugiere que la puntualidad es un factor operativo prioritario, aunque se requieren controles adicionales antes de afirmar causalidad.

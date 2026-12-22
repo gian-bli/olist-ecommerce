@@ -14,6 +14,6 @@ No debemos llamar a ese 97,02% una tasa de éxito operacional definitiva sin rev
 
 Los pedidos `canceled` y `unavailable` deben separarse de los pedidos entregados cuando se calculen métricas de entrega, tiempo de envío o satisfacción.
 
-## Conclusión para el portafolio
+## Conclusión
 
 > El 97,02% de los pedidos del conjunto figura como entregado. El 2,98% restante se encuentra en estados como enviado, cancelado, no disponible o en proceso. Esta clasificación será importante para no mezclar pedidos incompletos con pedidos entregados al analizar logística y satisfacción.

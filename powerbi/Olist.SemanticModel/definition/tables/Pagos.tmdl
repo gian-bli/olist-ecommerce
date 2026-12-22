@@ -1,0 +1,106 @@
+table Pagos
+	lineageTag: 7d9c1634-6ebd-4b03-83fe-ab45f18193a1
+
+	column payment_type
+		dataType: string
+		lineageTag: 6247dc75-61f9-4a3a-85a5-8e01c90f208d
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column registros_pago
+		dataType: int64
+		formatString: 0
+		lineageTag: d631624d-90be-435f-bd2c-098d55b3113b
+		summarizeBy: none
+		sourceColumn: registros_pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedidos
+		dataType: int64
+		formatString: 0
+		lineageTag: 442614d5-7e68-45e6-a313-812721f57ca6
+		summarizeBy: none
+		sourceColumn: pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_pagado
+		dataType: double
+		lineageTag: 74b0d20e-be40-4d09-81fd-23642afcdcf5
+		summarizeBy: none
+		sourceColumn: valor_pagado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cuotas_promedio
+		dataType: double
+		lineageTag: ee226ec2-983d-4e38-a8f1-b9b24805c230
+		summarizeBy: none
+		sourceColumn: cuotas_promedio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_promedio_registro
+		dataType: double
+		lineageTag: 08a71f9c-0903-4e06-8150-0b9ecb9982d2
+		summarizeBy: none
+		sourceColumn: valor_promedio_registro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_pedidos
+		dataType: double
+		lineageTag: 151a0c94-7c1e-4e55-86ee-6d3a78c5b584
+		summarizeBy: none
+		sourceColumn: pct_pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_valor
+		dataType: double
+		lineageTag: ee837009-6dda-4a85-880c-fb3323deb955
+		summarizeBy: none
+		sourceColumn: pct_valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Pagos = m
+		mode: import
+		source =
+				let
+				    BasePath = "C:\Users\Usuario\Documents\olist\data\exports\",
+				    Source = Csv.Document(
+				        File.Contents(BasePath & "olist_payment_summary.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"payment_type", type text},
+				        {"registros_pago", Int64.Type},
+				        {"pedidos", Int64.Type},
+				        {"valor_pagado", type number},
+				        {"cuotas_promedio", type number},
+				        {"valor_promedio_registro", type number},
+				        {"pct_pedidos", type number},
+				        {"pct_valor", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

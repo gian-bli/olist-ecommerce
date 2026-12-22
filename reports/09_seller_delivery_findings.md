@@ -22,6 +22,6 @@ El filtro de al menos 100 pedidos reduce la inestabilidad de vendedores con poca
 
 Si un pedido contiene artículos de varios vendedores, la fecha de entrega del pedido se atribuye a cada vendedor que participó en él. Por eso esta métrica representa una señal operativa por vendedor, pero no prueba que el vendedor haya causado individualmente el retraso.
 
-## Conclusión para el portafolio
+## Conclusión
 
 > El porcentaje de entregas tardías varía considerablemente entre vendedores. Algunos superan el 20%, mientras que varios vendedores de alto volumen se ubican aproximadamente entre 10,6% y 11,6%, por encima del promedio general de 8,11%. Para tomar decisiones sería necesario controlar por categoría, destino y características del pedido.

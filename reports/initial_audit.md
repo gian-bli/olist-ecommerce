@@ -1,6 +1,6 @@
 # Auditoría inicial
 
-Base SQLite generada en `data/olist.sqlite`.
+Auditoría inicial sobre los datos originales en `data/raw/` (el flujo principal se consolidó posteriormente en MySQL: `olist_ecommerce`).
 
 ## Estado de los pedidos
 

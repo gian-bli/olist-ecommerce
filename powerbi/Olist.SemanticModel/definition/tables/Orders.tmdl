@@ -1,0 +1,428 @@
+table Orders
+	lineageTag: c0847aee-2430-4832-90f9-c1b8284ca347
+
+	measure 'Total Pedidos' = COUNTROWS ( Orders )
+		formatString: #,0
+		displayFolder: Ventas y pedidos
+		lineageTag: 22222222-3333-4444-8555-666666660001
+
+	measure 'Pedidos con Articulos' = CALCULATE ( COUNTROWS ( Orders ), Orders[cantidad_items] >= 1 )
+		formatString: #,0
+		displayFolder: Ventas y pedidos
+		lineageTag: 22222222-3333-4444-8555-666666660002
+
+	measure 'Ventas Productos' = SUM ( Orders[ventas_productos] )
+		formatString: #,0.00
+		displayFolder: Ventas y pedidos
+		lineageTag: 22222222-3333-4444-8555-666666660003
+
+	measure 'Total Flete' = SUM ( Orders[flete] )
+		formatString: #,0.00
+		displayFolder: Ventas y pedidos
+		lineageTag: 22222222-3333-4444-8555-666666660004
+
+	measure 'Valor Total Articulos + Flete' = SUM ( Orders[valor_total_pedido] )
+		formatString: #,0.00
+		displayFolder: Ventas y pedidos
+		lineageTag: 22222222-3333-4444-8555-666666660005
+
+	measure 'Total Pagado' = SUM ( Orders[valor_pagado] )
+		formatString: #,0.00
+		displayFolder: Ventas y pedidos
+		lineageTag: 22222222-3333-4444-8555-666666660006
+
+	measure 'Ticket Promedio' = DIVIDE ( [Valor Total Articulos + Flete], [Pedidos con Articulos] )
+		formatString: #,0.00
+		displayFolder: Ventas y pedidos
+		lineageTag: 22222222-3333-4444-8555-666666660007
+
+	measure 'Pedidos Entregados' = CALCULATE ( COUNTROWS ( Orders ), Orders[order_status] = "delivered" )
+		formatString: #,0
+		displayFolder: Operaciones y entregas
+		lineageTag: 22222222-3333-4444-8555-666666660008
+
+	measure '% Pedidos Entregados' = DIVIDE ( [Pedidos Entregados], [Total Pedidos] )
+		formatString: 0.00%
+		displayFolder: Operaciones y entregas
+		lineageTag: 22222222-3333-4444-8555-666666660009
+
+	measure 'Pedidos Entregados con Fechas' = CALCULATE ( COUNTROWS ( Orders ), NOT ISBLANK ( Orders[entrega_tardia] ) )
+		formatString: #,0
+		displayFolder: Operaciones y entregas
+		lineageTag: 22222222-3333-4444-8555-666666660010
+
+	measure 'Entregas Tardias' = CALCULATE ( SUM ( Orders[entrega_tardia] ), NOT ISBLANK ( Orders[entrega_tardia] ) )
+		formatString: #,0
+		displayFolder: Operaciones y entregas
+		lineageTag: 22222222-3333-4444-8555-666666660011
+
+	measure '% Entregas Tardias' = DIVIDE ( [Entregas Tardias], [Pedidos Entregados con Fechas] )
+		formatString: 0.00%
+		displayFolder: Operaciones y entregas
+		lineageTag: 22222222-3333-4444-8555-666666660012
+
+	measure 'Dias Promedio Entrega' = AVERAGE ( Orders[dias_entrega_exactos] )
+		formatString: 0.00
+		displayFolder: Operaciones y entregas
+		lineageTag: 22222222-3333-4444-8555-666666660013
+
+	measure 'Dif Promedio vs Estimada (Dias)' = AVERAGE ( Orders[diferencia_dias_vs_estimada] )
+		formatString: 0.00
+		displayFolder: Operaciones y entregas
+		lineageTag: 22222222-3333-4444-8555-666666660014
+
+	measure 'Calificacion Promedio' = AVERAGE ( Orders[calificacion_promedio] )
+		formatString: 0.00
+		displayFolder: Operaciones y entregas
+		lineageTag: 22222222-3333-4444-8555-666666660015
+
+	measure '% Calificacion Baja (<=2)' =
+			VAR ConResena =
+			    CALCULATE (
+			        COUNTROWS ( Orders ),
+			        NOT ISBLANK ( Orders[calificacion_promedio] )
+			    )
+			VAR Bajas =
+			    CALCULATE (
+			        COUNTROWS ( Orders ),
+			        NOT ISBLANK ( Orders[calificacion_promedio] ),
+			        Orders[calificacion_promedio] <= 2
+			    )
+			RETURN
+			    DIVIDE ( Bajas, ConResena )
+		formatString: 0.00%
+		displayFolder: Operaciones y entregas
+		lineageTag: 22222222-3333-4444-8555-666666660016
+
+	measure 'Clientes Unicos' = DISTINCTCOUNT ( Orders[customer_unique_id] )
+		formatString: #,0
+		displayFolder: Clientes y retención
+		lineageTag: 22222222-3333-4444-8555-666666660017
+
+	measure 'Clientes Recurrentes' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( Orders[customer_unique_id] ),
+			        CALCULATE ( COUNTROWS ( Orders ) ) > 1
+			    )
+			)
+		formatString: #,0
+		displayFolder: Clientes y retención
+		lineageTag: 22222222-3333-4444-8555-666666660018
+
+	measure 'Tasa Recompra %' = DIVIDE ( [Clientes Recurrentes], [Clientes Unicos] )
+		formatString: 0.00%
+		displayFolder: Clientes y retención
+		lineageTag: 22222222-3333-4444-8555-666666660019
+
+	measure 'Pedidos por Cliente' = DIVIDE ( [Total Pedidos], [Clientes Unicos] )
+		formatString: 0.00
+		displayFolder: Clientes y retención
+		lineageTag: 22222222-3333-4444-8555-666666660020
+
+	column order_id
+		dataType: string
+		lineageTag: 64da6c47-dc10-4095-8c3e-93ef7df7a973
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: c38f5136-99fd-4f89-b911-b92afb5f0a5c
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 0197308a-78ea-47dc-8f79-b4a54330e709
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: dbd964e7-28ee-4486-817c-4c74352c10c7
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ff34799a-8e3b-4b06-ab89-d60a8315e52a
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: a6fee348-9f29-481a-9225-b5cf5fada4d2
+			defaultHierarchy: LocalDateTable_f027260f-c739-4f84-90f8-f2167c35323f.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bb7e2026-d07b-4f95-8eb8-9d53997180f1
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: 3b6deec1-32b9-462a-9a60-56e0ea433aa7
+			defaultHierarchy: LocalDateTable_1df90b9b-b633-4166-8a91-c192db6296ac.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 275737d7-3aee-49a7-a84e-d36db0f01990
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: 590b3b3a-7038-480d-b198-6abe1aaa3509
+			defaultHierarchy: LocalDateTable_b1a3298a-dec1-4879-a323-61156e908332.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0554ef80-3ecd-4e05-b17a-20af9409f318
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 7f46c1c1-0d21-47c7-818e-8978d83b8f66
+			defaultHierarchy: LocalDateTable_e95b8656-1f43-4f64-a9f8-792af43ddd4f.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 23591021-d725-4bd9-9ca8-7c401951c6eb
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 5e295a53-02e9-4504-b9fa-aafe6ecf55da
+			defaultHierarchy: LocalDateTable_07a1712b-5452-4dbc-b411-7e02b4685ff2.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ventas_productos
+		dataType: double
+		lineageTag: dbdb088a-2b7a-4933-bea8-e42a234f359d
+		summarizeBy: sum
+		sourceColumn: ventas_productos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flete
+		dataType: double
+		lineageTag: b6a77970-d455-4a77-8fb2-8e4031c16764
+		summarizeBy: sum
+		sourceColumn: flete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_total_pedido
+		dataType: double
+		lineageTag: 7a444cf0-c423-495e-854c-0dac984156b1
+		summarizeBy: sum
+		sourceColumn: valor_total_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cantidad_items
+		dataType: int64
+		formatString: 0
+		lineageTag: d3d723e7-243b-42c4-9efa-c9f314c96c10
+		summarizeBy: sum
+		sourceColumn: cantidad_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_pagado
+		dataType: double
+		lineageTag: 80fe2985-df7f-4902-bd74-70502b6d7e9f
+		summarizeBy: none
+		sourceColumn: valor_pagado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cantidad_registros_pago
+		dataType: int64
+		formatString: 0
+		lineageTag: d649c3c4-65e2-46bd-99b3-7d8ba7a4b505
+		summarizeBy: sum
+		sourceColumn: cantidad_registros_pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column calificacion_promedio
+		dataType: double
+		lineageTag: ec65a594-e5ef-4184-8bb5-6547360ffe1f
+		summarizeBy: sum
+		sourceColumn: calificacion_promedio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cantidad_resenas
+		dataType: int64
+		formatString: 0
+		lineageTag: d1da8ae9-fdaf-48a9-a653-64b8926e9945
+		summarizeBy: sum
+		sourceColumn: cantidad_resenas
+
+		annotation SummarizationSetBy = Automatic
+
+	column entrega_tardia
+		dataType: int64
+		formatString: 0
+		lineageTag: c49f1f73-60f7-4352-915c-8fc196339a23
+		summarizeBy: sum
+		sourceColumn: entrega_tardia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_desde_compra_hasta_entrega
+		dataType: int64
+		formatString: 0
+		lineageTag: 55187d22-6472-445a-9f47-3b11f453a473
+		summarizeBy: sum
+		sourceColumn: dias_desde_compra_hasta_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: string
+		lineageTag: 4cef8d4f-8448-4cb7-87cd-e1b12d2185f3
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: 6ef3d186-7a85-4c1b-9d0c-d4f42310f4ef
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 294469b4-3bf6-4d97-9483-769bc88e9ee3
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_entrega_exactos
+		dataType: double
+		lineageTag: 9f1a91c8-a425-4f19-9c73-0b4121cf96a4
+		summarizeBy: sum
+		sourceColumn: dias_entrega_exactos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column diferencia_dias_vs_estimada
+		dataType: int64
+		formatString: 0
+		lineageTag: 79b9193c-34e0-4f77-9862-a3e42ff2e72c
+		summarizeBy: sum
+		sourceColumn: diferencia_dias_vs_estimada
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_compra
+		dataType: string
+		lineageTag: 60747776-1b01-469e-9c77-e2786e7b35e4
+		summarizeBy: none
+		sourceColumn: mes_compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaCompra
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5bda8999-5027-4fea-9b3f-cfb06af74629
+		summarizeBy: none
+		sourceColumn: FechaCompra
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    BasePath = "C:\Users\Usuario\Documents\olist\data\exports\",
+				    Source = Csv.Document(
+				        File.Contents(BasePath & "olist_orders_consolidated.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"order_id", type text},
+				        {"customer_id", type text},
+				        {"customer_unique_id", type text},
+				        {"order_status", type text},
+				        {"order_purchase_timestamp", type datetime},
+				        {"order_approved_at", type datetime},
+				        {"order_delivered_carrier_date", type datetime},
+				        {"order_delivered_customer_date", type datetime},
+				        {"order_estimated_delivery_date", type datetime},
+				        {"ventas_productos", type number},
+				        {"flete", type number},
+				        {"valor_total_pedido", type number},
+				        {"cantidad_items", Int64.Type},
+				        {"valor_pagado", type number},
+				        {"cantidad_registros_pago", Int64.Type},
+				        {"calificacion_promedio", type number},
+				        {"cantidad_resenas", Int64.Type},
+				        {"entrega_tardia", Int64.Type},
+				        {"dias_desde_compra_hasta_entrega", Int64.Type},
+				        {"customer_zip_code_prefix", type text},
+				        {"customer_city", type text},
+				        {"customer_state", type text},
+				        {"dias_entrega_exactos", type number},
+				        {"diferencia_dias_vs_estimada", Int64.Type},
+				        {"mes_compra", type text}
+				    }, "en-US"),
+				    AddFechaCompra = Table.AddColumn(
+				        Typed, "FechaCompra", each Date.From([order_purchase_timestamp]), type date
+				    )
+				in
+				    AddFechaCompra
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

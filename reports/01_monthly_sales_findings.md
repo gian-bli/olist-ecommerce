@@ -19,6 +19,6 @@ En este primer indicador, “ventas” significa el valor de los artículos (`pr
 
 La consulta solo incluye pedidos que tienen líneas en `olist_order_items_dataset`. Por eso no representa automáticamente los 99.441 pedidos de la tabla de pedidos. Para comparar ventas, esta decisión es razonable porque un pedido sin líneas no tiene artículos cuyo valor se pueda sumar, pero debe quedar documentada.
 
-## Redacción para entrevista
+## Síntesis del hallazgo
 
 > Analicé la evolución mensual agrupando primero el importe por pedido para evitar duplicaciones. Observé un crecimiento general durante 2017 y el mayor pico en noviembre de 2017, con 7.451 pedidos. El ticket promedio se mantuvo relativamente estable, por lo que el aumento de ventas parece estar explicado principalmente por un mayor volumen de pedidos y no por un incremento sostenido del valor promedio de cada compra.

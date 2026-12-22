@@ -243,6 +243,6 @@ El conjunto es histórico, público y anonimizado. No contiene costos completos,
 - Validación de datos y análisis SQL: completado.
 - Documentación ETL, arquitectura y estructura: completado.
 - Análisis exploratorio en Python: completado (`python/build_consolidated_dataset.py`, `python/profile_data.py`, `python/notebooks/01_exploratory_analysis.ipynb` ejecutado y gráficos en `reports/figures/`).
-- Dashboards de Power BI: especificación, modelo y medidas DAX listos en `powerbi/README.md`; archivos `.pbix` y capturas pendientes.
-- Documentación final (`docs/data_dictionary.md`, `reports/final_report.md` y ZIP): pendiente.
+- Dashboards de Power BI: modelo semántico `.pbip` corregido y completado (`DimFecha`, 20 medidas DAX, tema y scripts M en `powerbi/`); pendiente armar el lienzo visual de las 3 páginas y guardar capturas en `powerbi/screenshots/`.
+- Documentación final (`docs/data_dictionary.md`, `reports/final_report.md` y limpieza de encabezados en `reports/`): completado.
 - Modelo EER de MySQL Workbench (`.mwb` y `.png`): completado en `docs/diagrams/`.

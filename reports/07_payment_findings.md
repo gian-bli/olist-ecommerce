@@ -16,6 +16,6 @@ La tarjeta de crédito es el medio dominante tanto en cantidad de pedidos como e
 
 La diferencia entre registros de pago y pedidos es metodológicamente importante: no se debe contar filas como si cada una representara un pedido. Para métricas de pedidos se utiliza `COUNT(DISTINCT order_id)`.
 
-## Conclusión para el portafolio
+## Conclusión
 
 > La tarjeta de crédito concentra aproximadamente el 77% de los pedidos con pago y el 78% del valor pagado. El boleto representa cerca del 20% de los pedidos. También se observó que algunos pedidos tienen varios registros de pago, por lo que el análisis distingue correctamente entre transacciones de pago y pedidos.

@@ -1,0 +1,104 @@
+table Categorias
+	lineageTag: e6ebbf52-4e20-403e-b42a-da640e845c73
+
+	column categoria
+		dataType: string
+		lineageTag: 09453f9c-1c33-462a-998f-c2a7fc72cf8a
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria_en
+		dataType: string
+		lineageTag: 6f34d4a9-fe64-481f-ae47-1539822a1fc4
+		summarizeBy: none
+		sourceColumn: categoria_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedidos
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dc95e50-3c53-4a0c-855f-b1b959d305f0
+		summarizeBy: sum
+		sourceColumn: pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column lineas_producto
+		dataType: int64
+		formatString: 0
+		lineageTag: e123ca37-c49a-4c51-bfda-b25d0e55017b
+		summarizeBy: sum
+		sourceColumn: lineas_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column ventas_productos
+		dataType: double
+		lineageTag: 4870e2f9-4f8b-4c4e-a11e-0508363dc07b
+		summarizeBy: sum
+		sourceColumn: ventas_productos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flete
+		dataType: double
+		lineageTag: 09f830f9-26d4-441e-a1b5-0a7d6596cd6d
+		summarizeBy: sum
+		sourceColumn: flete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ticket_promedio_pedido
+		dataType: double
+		lineageTag: 24b24247-8d3e-41d0-8e92-267e786ba15a
+		summarizeBy: sum
+		sourceColumn: ticket_promedio_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_flete_sobre_ventas
+		dataType: double
+		lineageTag: 361f96ad-0f10-4c07-8659-540591212b04
+		summarizeBy: sum
+		sourceColumn: pct_flete_sobre_ventas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Categorias = m
+		mode: import
+		source =
+				let
+				    BasePath = "C:\Users\Usuario\Documents\olist\data\exports\",
+				    Source = Csv.Document(
+				        File.Contents(BasePath & "olist_category_summary.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"categoria", type text},
+				        {"categoria_en", type text},
+				        {"pedidos", Int64.Type},
+				        {"lineas_producto", Int64.Type},
+				        {"ventas_productos", type number},
+				        {"flete", type number},
+				        {"ticket_promedio_pedido", type number},
+				        {"pct_flete_sobre_ventas", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

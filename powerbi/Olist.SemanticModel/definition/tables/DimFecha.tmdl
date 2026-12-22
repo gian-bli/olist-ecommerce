@@ -1,0 +1,72 @@
+table DimFecha
+	lineageTag: 8a1f3c2d-9e4b-4a7f-b6c5-2d3e4f5a6b7c
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: 11111111-2222-4333-8444-555555550001
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Año
+		formatString: 0
+		lineageTag: 11111111-2222-4333-8444-555555550002
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Num'
+		formatString: 0
+		lineageTag: 11111111-2222-4333-8444-555555550003
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes Num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		lineageTag: 11111111-2222-4333-8444-555555550004
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Nombre'
+		lineageTag: 11111111-2222-4333-8444-555555550005
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes Nombre]
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 11111111-2222-4333-8444-555555550006
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFecha = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2016, 9, 1 ), DATE ( 2018, 10, 31 ) ),
+				    "Año", YEAR ( [Date] ),
+				    "Mes Num", MONTH ( [Date] ),
+				    "Mes", FORMAT ( [Date], "yyyy-mm" ),
+				    "Mes Nombre", FORMAT ( [Date], "mmm yyyy" ),
+				    "Trimestre", "T" & QUARTER ( [Date] )
+				)
+
+	annotation PBI_Id = 9a2b3c4d5e6f4a7b8c9d0e1f2a3b4c5d

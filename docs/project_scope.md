@@ -2,7 +2,7 @@
 
 ## Tipo de proyecto
 
-Caso personal de portafolio basado en datos públicos. No representa un encargo real de Olist ni afirma que las recomendaciones hayan sido implementadas por una empresa.
+Proyecto personal de análisis basado en datos públicos. No representa un encargo real de Olist ni afirma que las recomendaciones hayan sido implementadas por una empresa.
 
 ## Unidad de análisis
 
@@ -29,7 +29,7 @@ La unidad principal será el pedido (`order_id`). Algunas preguntas requerirán 
 ## Entregables
 
 1. Notebook de exploración y limpieza.
-2. Base SQLite y consultas SQL documentadas.
+2. Base MySQL (`olist_ecommerce`), modelo EER y consultas SQL documentadas.
 3. Dataset procesado para visualización.
 4. Dashboard ejecutivo.
 5. Informe breve con hallazgos, recomendaciones y limitaciones.

@@ -1,0 +1,30 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Orders","Categorias","Pagos","Vendedores","ResumenMensual"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Orders
+ref table DateTableTemplate_f774b7d0-a197-4f01-982c-c3cb150b5b66
+ref table LocalDateTable_f027260f-c739-4f84-90f8-f2167c35323f
+ref table LocalDateTable_1df90b9b-b633-4166-8a91-c192db6296ac
+ref table LocalDateTable_b1a3298a-dec1-4879-a323-61156e908332
+ref table LocalDateTable_e95b8656-1f43-4f64-a9f8-792af43ddd4f
+ref table LocalDateTable_07a1712b-5452-4dbc-b411-7e02b4685ff2
+ref table DimFecha
+ref table Categorias
+ref table Pagos
+ref table Vendedores
+ref table ResumenMensual
+
+ref cultureInfo es-MX
+

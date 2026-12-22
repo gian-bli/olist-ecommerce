@@ -1,0 +1,85 @@
+table ResumenMensual
+	lineageTag: aa8cec42-9cf8-40ed-be42-efc043888871
+
+	column mes_compra
+		dataType: string
+		lineageTag: e5c52bc8-9eee-4681-91ec-67efbaabd6b7
+		summarizeBy: none
+		sourceColumn: mes_compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedidos
+		dataType: int64
+		formatString: 0
+		lineageTag: 67f18878-48ae-4913-88bf-5b38a0109db4
+		summarizeBy: sum
+		sourceColumn: pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column ventas_productos
+		dataType: double
+		lineageTag: 32e5c874-fbc0-49cd-bb5f-f87bf3ca6c2f
+		summarizeBy: sum
+		sourceColumn: ventas_productos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flete
+		dataType: double
+		lineageTag: e58965b2-ead7-46c6-bd64-d1c8d988e94c
+		summarizeBy: sum
+		sourceColumn: flete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_total
+		dataType: double
+		lineageTag: 1aacb1c7-08c0-45dc-b726-1a51127f6682
+		summarizeBy: sum
+		sourceColumn: valor_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ticket_promedio
+		dataType: double
+		lineageTag: 81e1b09f-2fc8-4a52-b42f-cdef0fb03dbd
+		summarizeBy: sum
+		sourceColumn: ticket_promedio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ResumenMensual = m
+		mode: import
+		source =
+				let
+				    BasePath = "C:\Users\Usuario\Documents\olist\data\exports\",
+				    Source = Csv.Document(
+				        File.Contents(BasePath & "olist_monthly_summary.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"mes_compra", type text},
+				        {"pedidos", Int64.Type},
+				        {"ventas_productos", type number},
+				        {"flete", type number},
+				        {"valor_total", type number},
+				        {"ticket_promedio", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

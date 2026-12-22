@@ -1,0 +1,128 @@
+table Vendedores
+	lineageTag: 7672ae5e-d6c9-4c7b-a7b5-0950efb1a7bd
+
+	column seller_id
+		dataType: string
+		lineageTag: a097a467-98a3-48c1-945e-0904d5235500
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 6dbcb8dd-85e7-4701-8104-30f47542d08d
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedidos
+		dataType: int64
+		formatString: 0
+		lineageTag: 447950b9-1ccd-42c9-859e-338dfe1db3c7
+		summarizeBy: sum
+		sourceColumn: pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column lineas_producto
+		dataType: int64
+		formatString: 0
+		lineageTag: ba061c6d-9e69-4e30-b548-024d39dc1035
+		summarizeBy: sum
+		sourceColumn: lineas_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column ventas_productos
+		dataType: double
+		lineageTag: b8a715c0-0f63-4176-bc9d-0a3bc2d9aa4a
+		summarizeBy: sum
+		sourceColumn: ventas_productos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flete
+		dataType: double
+		lineageTag: d7576f79-c528-42ae-be7b-64254917f984
+		summarizeBy: sum
+		sourceColumn: flete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_promedio_pedido
+		dataType: double
+		lineageTag: cfba6a0e-8fdc-4251-8a85-0a29cce9b23d
+		summarizeBy: sum
+		sourceColumn: valor_promedio_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pedidos_entregados
+		dataType: int64
+		formatString: 0
+		lineageTag: b7729f6f-5288-4095-9348-9c15799bfff9
+		summarizeBy: sum
+		sourceColumn: pedidos_entregados
+
+		annotation SummarizationSetBy = Automatic
+
+	column entregas_tardias
+		dataType: int64
+		formatString: 0
+		lineageTag: 931dad5a-8373-4d5a-bd7f-405977caa045
+		summarizeBy: sum
+		sourceColumn: entregas_tardias
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_entregas_tardias
+		dataType: double
+		lineageTag: e438bf47-a4e6-43db-b20b-fe3520833683
+		summarizeBy: sum
+		sourceColumn: pct_entregas_tardias
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Vendedores = m
+		mode: import
+		source =
+				let
+				    BasePath = "C:\Users\Usuario\Documents\olist\data\exports\",
+				    Source = Csv.Document(
+				        File.Contents(BasePath & "olist_seller_summary.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"seller_id", type text},
+				        {"seller_state", type text},
+				        {"pedidos", Int64.Type},
+				        {"lineas_producto", Int64.Type},
+				        {"ventas_productos", type number},
+				        {"flete", type number},
+				        {"valor_promedio_pedido", type number},
+				        {"pedidos_entregados", type number},
+				        {"entregas_tardias", type number},
+				        {"pct_entregas_tardias", type number}
+				    }, "en-US"),
+				    IntCols = Table.TransformColumnTypes(Typed, {
+				        {"pedidos_entregados", Int64.Type},
+				        {"entregas_tardias", Int64.Type}
+				    })
+				in
+				    IntCols
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
